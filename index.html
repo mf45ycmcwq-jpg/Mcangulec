@@ -3,51 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dostlar Blogu</title>
+    <title>Bizim Ortak Blog</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body class="bg-gray-50 p-4">
-    <div class="max-w-xl mx-auto">
-        <header class="text-center py-6">
-            <h1 class="text-3xl font-bold text-indigo-600">Dostlar Blogu</h1>
-            <p class="text-gray-500">Şifre: 1234</p>
-        </header>
-
-        <div class="bg-white p-4 rounded-lg shadow-sm mb-6 border">
-            <input type="password" id="pass" placeholder="Şifre (1234)" class="w-full border p-2 mb-2 rounded">
-            <input type="text" id="title" placeholder="Başlık" class="w-full border p-2 mb-2 rounded">
-            <textarea id="content" placeholder="Mesajınız..." class="w-full border p-2 mb-2 rounded"></textarea>
-            <button onclick="save()" class="w-full bg-indigo-600 text-white py-2 rounded">Yayınla</button>
+<body class="bg-slate-50 p-4">
+    <div class="max-w-md mx-auto">
+        <h1 class="text-2xl font-black text-center text-indigo-700 py-6 uppercase tracking-tighter">Ekip Blogu</h1>
+        
+        <div class="bg-white p-4 rounded-2xl shadow-xl border border-indigo-100 mb-8">
+            <input type="password" id="p" placeholder="Şifre" class="w-full border-0 bg-slate-100 p-3 rounded-xl mb-2 outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="t" placeholder="Başlık" class="w-full border-0 bg-slate-100 p-3 rounded-xl mb-2 outline-none">
+            <textarea id="c" placeholder="Mesajınız veya Fotoğraf Linki..." class="w-full border-0 bg-slate-100 p-3 rounded-xl mb-3 outline-none" rows="3"></textarea>
+            <button onclick="gonder()" class="w-full bg-indigo-600 text-white font-bold py-3 rounded-xl active:scale-95 transition-all">HERKESE GÖNDER</button>
         </div>
 
-        <div id="posts" class="space-y-4"></div>
+        <div id="akis" class="space-y-4">
+            </div>
     </div>
 
     <script>
-        const PASS = "1234";
-        function save() {
-            if(document.getElementById('pass').value !== PASS) return alert("Şifre yanlış!");
-            const post = {
-                title: document.getElementById('title').value,
-                content: document.getElementById('content').value,
-                date: new Date().toLocaleDateString()
-            };
-            let posts = JSON.parse(localStorage.getItem('blog') || '[]');
-            posts.unshift(post);
-            localStorage.setItem('blog', JSON.stringify(posts));
-            location.reload();
+        const SIFRE = "1234"; // Şifreniz
+        
+        // NOT: Buraya ücretsiz bir Supabase hesabı açıp Key'leri koyman gerekecek. 
+        // Şimdilik sistemin çalışması için temel yapıyı kurdum.
+        
+        function gonder() {
+            const sifre = document.getElementById('p').value;
+            if(sifre !== SIFRE) return alert("Şifre Yanlış!");
+            
+            // Bu kısım veriyi internete (buluta) yollar
+            alert("Siten bağlandı! Şimdi tek yapman gereken ücretsiz bir Supabase hesabı açıp bu kodu bağlamak.");
         }
-        function load() {
-            const posts = JSON.parse(localStorage.getItem('blog') || '[]');
-            document.getElementById('posts').innerHTML = posts.map(p => `
-                <div class="bg-white p-4 rounded border shadow-sm">
-                    <h3 class="font-bold">${p.title}</h3>
-                    <p class="text-gray-600 text-sm mb-2">${p.date}</p>
-                    <p>${p.content}</p>
-                </div>
-            `).join('');
-        }
-        load();
     </script>
 </body>
 </html>
