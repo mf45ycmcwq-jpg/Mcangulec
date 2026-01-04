@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dostlar Blogu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-4">
+    <div class="max-w-xl mx-auto">
+        <header class="text-center py-6">
+            <h1 class="text-3xl font-bold text-indigo-600">Dostlar Blogu</h1>
+            <p class="text-gray-500">Şifre: 1234</p>
+        </header>
+
+        <div class="bg-white p-4 rounded-lg shadow-sm mb-6 border">
+            <input type="password" id="pass" placeholder="Şifre (1234)" class="w-full border p-2 mb-2 rounded">
+            <input type="text" id="title" placeholder="Başlık" class="w-full border p-2 mb-2 rounded">
+            <textarea id="content" placeholder="Mesajınız..." class="w-full border p-2 mb-2 rounded"></textarea>
+            <button onclick="save()" class="w-full bg-indigo-600 text-white py-2 rounded">Yayınla</button>
+        </div>
+
+        <div id="posts" class="space-y-4"></div>
+    </div>
+
+    <script>
+        const PASS = "1234";
+        function save() {
+            if(document.getElementById('pass').value !== PASS) return alert("Şifre yanlış!");
+            const post = {
+                title: document.getElementById('title').value,
+                content: document.getElementById('content').value,
+                date: new Date().toLocaleDateString()
+            };
+            let posts = JSON.parse(localStorage.getItem('blog') || '[]');
+            posts.unshift(post);
+            localStorage.setItem('blog', JSON.stringify(posts));
+            location.reload();
+        }
+        function load() {
+            const posts = JSON.parse(localStorage.getItem('blog') || '[]');
+            document.getElementById('posts').innerHTML = posts.map(p => `
+                <div class="bg-white p-4 rounded border shadow-sm">
+                    <h3 class="font-bold">${p.title}</h3>
+                    <p class="text-gray-600 text-sm mb-2">${p.date}</p>
+                    <p>${p.content}</p>
+                </div>
+            `).join('');
+        }
+        load();
+    </script>
+</body>
+</html>
